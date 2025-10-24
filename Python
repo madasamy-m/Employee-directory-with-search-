@@ -1,0 +1,190 @@
+# ==========================================
+# Employee Directory Management System
+# ==========================================
+
+# Import section
+import sys
+
+# Global employee directory dictionary
+employee_directory = {}
+
+# ------------------------------------------
+# Function to display menu options
+# ------------------------------------------
+def display_menu():
+    print("\n" + "="*50)
+    print("         EMPLOYEE DIRECTORY SYSTEM")
+    print("="*50)
+    print("1. Add New Employee")
+    print("2. View All Employees")
+    print("3. Search Employee by ID")
+    print("4. Search Employee by Name")
+    print("5. Delete Employee")
+    print("6. Update Employee Details")
+    print("7. Exit")
+    print("="*50)
+
+# ------------------------------------------
+# Function to add a new employee
+# ------------------------------------------
+def add_employee():
+    print("\nAdd New Employee Record")
+    print("-"*40)
+    
+    emp_id = input("Enter Employee ID: ")
+    if emp_id in employee_directory:
+        print("⚠️ Employee ID already exists! Try another.")
+        return
+    
+    name = input("Enter Employee Name: ")
+    age = input("Enter Employee Age: ")
+    dept = input("Enter Department: ")
+    position = input("Enter Position: ")
+    salary = input("Enter Salary: ")
+
+    # Add to directory
+    employee_directory[emp_id] = {
+        "Name": name,
+        "Age": age,
+        "Department": dept,
+        "Position": position,
+        "Salary": salary
+    }
+
+    print(f"✅ Employee {name} added successfully!")
+
+# ------------------------------------------
+# Function to view all employees
+# ------------------------------------------
+def view_employees():
+    if not employee_directory:
+        print("\nNo employee records found.")
+        return
+
+    print("\nAll Employee Records")
+    print("-"*80)
+    print(f"{'ID':<10} {'Name':<20} {'Age':<5} {'Department':<15} {'Position':<15} {'Salary':<10}")
+    print("-"*80)
+
+    for emp_id, details in employee_directory.items():
+        print(f"{emp_id:<10} {details['Name']:<20} {details['Age']:<5} {details['Department']:<15} {details['Position']:<15} {details['Salary']:<10}")
+    
+    print("-"*80)
+
+# ------------------------------------------
+# Function to search employee by ID
+# ------------------------------------------
+def search_by_id():
+    emp_id = input("Enter Employee ID to search: ")
+    if emp_id in employee_directory:
+        emp = employee_directory[emp_id]
+        print("\nEmployee Found:")
+        print("-"*40)
+        print(f"Employee ID   : {emp_id}")
+        print(f"Name          : {emp['Name']}")
+        print(f"Age           : {emp['Age']}")
+        print(f"Department    : {emp['Department']}")
+        print(f"Position      : {emp['Position']}")
+        print(f"Salary        : {emp['Salary']}")
+        print("-"*40)
+    else:
+        print("❌ Employee not found!")
+
+# ------------------------------------------
+# Function to search employee by Name
+# ------------------------------------------
+def search_by_name():
+    name = input("Enter Employee Name to search: ").lower()
+    found = False
+    print("\nSearch Results:")
+    print("-"*60)
+    
+    for emp_id, emp in employee_directory.items():
+        if emp['Name'].lower() == name:
+            print(f"Employee ID : {emp_id}")
+            print(f"Name        : {emp['Name']}")
+            print(f"Age         : {emp['Age']}")
+            print(f"Department  : {emp['Department']}")
+            print(f"Position    : {emp['Position']}")
+            print(f"Salary      : {emp['Salary']}")
+            print("-"*60)
+            found = True
+
+    if not found:
+        print("❌ No employee found with that name.")
+
+# ------------------------------------------
+# Function to delete employee by ID
+# ------------------------------------------
+def delete_employee():
+    emp_id = input("Enter Employee ID to delete: ")
+    if emp_id in employee_directory:
+        confirm = input(f"Are you sure you want to delete {employee_directory[emp_id]['Name']}? (y/n): ")
+        if confirm.lower() == 'y':
+            del employee_directory[emp_id]
+            print("🗑️ Employee record deleted successfully.")
+        else:
+            print("❎ Deletion cancelled.")
+    else:
+        print("❌ Employee not found!")
+
+# ------------------------------------------
+# Function to update employee details
+# ------------------------------------------
+def update_employee():
+    emp_id = input("Enter Employee ID to update: ")
+    if emp_id not in employee_directory:
+        print("❌ Employee not found!")
+        return
+    
+    emp = employee_directory[emp_id]
+    print("\nCurrent Details:")
+    for key, value in emp.items():
+        print(f"{key}: {value}")
+    
+    print("\nEnter new details (leave blank to keep old value):")
+    name = input(f"New Name ({emp['Name']}): ") or emp['Name']
+    age = input(f"New Age ({emp['Age']}): ") or emp['Age']
+    dept = input(f"New Department ({emp['Department']}): ") or emp['Department']
+    position = input(f"New Position ({emp['Position']}): ") or emp['Position']
+    salary = input(f"New Salary ({emp['Salary']}): ") or emp['Salary']
+
+    employee_directory[emp_id] = {
+        "Name": name,
+        "Age": age,
+        "Department": dept,
+        "Position": position,
+        "Salary": salary
+    }
+
+    print("✅ Employee details updated successfully!")
+
+# ------------------------------------------
+# Main program loop
+# ------------------------------------------
+def main():
+    while True:
+        display_menu()
+        choice = input("Enter your choice (1-7): ")
+
+        if choice == '1':
+            add_employee()
+        elif choice == '2':
+            view_employees()
+        elif choice == '3':
+            search_by_id()
+        elif choice == '4':
+            search_by_name()
+        elif choice == '5':
+            delete_employee()
+        elif choice == '6':
+            update_employee()
+        elif choice == '7':
+            print("\n👋 Exiting Employee Directory System. Goodbye!")
+            sys.exit()
+        else:
+            print("⚠️ Invalid choice. Please try again.")
+
+# Run the program
+if __name__ == "__main__":
+    main()
